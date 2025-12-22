@@ -83,6 +83,8 @@ type telux_access_data_qos_ops_t;
 files_type(telux_access_data_qos_ops_t);
 type telux_access_data_ka_offload_ops_t;
 files_type(telux_access_data_ka_offload_ops_t);
+type telux_access_data_health_monitor_ops_t;
+files_type(telux_access_data_health_monitor_ops_t);
 
 
 ##################################################################################################
