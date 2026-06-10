@@ -52,6 +52,7 @@ gen_require(`
   type telsdk_etc_t;
   type qms_sock_t;
   type qms_t;
+  type tmp_t;
   type power_manager_daemon_t;
   type power_socket_t;
 ')
@@ -95,7 +96,7 @@ allow_common_log(wpa_cli_t);
 allow_common_log(hostapd_cli_qcmap_t);
 dlt_allow_user_logging(wpa_cli_t);
 dlt_allow_user_logging(hostapd_cli_qcmap_t);
-
+allow hostapd_cli_qcmap_t tmp_t:dir search;
 allow qcmap_cm_t power_manager_daemon_t:unix_stream_socket connectto;
 allow qcmap_cm_t power_socket_t:dir search;
 allow qcmap_cm_t power_socket_t:sock_file write;
