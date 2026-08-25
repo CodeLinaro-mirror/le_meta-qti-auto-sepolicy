@@ -42,3 +42,5 @@ allow qavb_app_t sysfs_t:file { read open };
 allow qavb_app_t tmpfs_t:dir search;
 allow qavb_app_t proc_t:file read_file_perms;
 allow qavb_app_t socket_device_t:dir search;
+
+allow_common_log(qavb_app_t)
