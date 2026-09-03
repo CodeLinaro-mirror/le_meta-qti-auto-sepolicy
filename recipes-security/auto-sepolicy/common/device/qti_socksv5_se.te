@@ -1,4 +1,5 @@
-# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+# Changes from Qualcomm Technologies, Inc. are provided under the following license:
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 
 policy_module(qti_socksv5_se, 1.0);
@@ -46,3 +47,4 @@ allow qti_socksv5_se_t self:capability net_admin;
 dontaudit qti_socksv5_se_t self:capability { dac_override } ;
 dontaudit qti_socksv5_se_t self:capability sys_module;
 allow qti_socksv5_se_t soundd_port_t:tcp_socket name_connect;
+allow_common_log(qti_socksv5_se_t);
