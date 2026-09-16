@@ -1,5 +1,12 @@
-# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+# Changes from Qualcomm Technologies, Inc. are provided under the following license:
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 
 allow kernel_t self:capability2 perfmon;
 allow kernel_t self:perf_event cpu;
+
+userdebug_or_eng(`
+    # Overlayfs passes kernel-owned file descriptors to user processes.
+    allow domain kernel_t:fd use;
+    mls_fd_share_all_levels(kernel_t)
+')
