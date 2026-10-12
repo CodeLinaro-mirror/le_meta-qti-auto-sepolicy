@@ -40,6 +40,10 @@ allow qosmgrd_t proc_t:file { getattr open read };
 
 # QoSMgr resolves the Ethernet-device links during QoS startup.
 allow qosmgrd_t sysfs_t:lnk_file read;
+allow qosmgrd_t sysfs_t:file { getattr open read };
+
+# start_qos and its shell helpers exchange status through inherited pipes.
+allow qosmgrd_t self:fifo_file { read write getattr };
 
 # QoSMgr registers a QMI CSI service through QRTR. This permits only its own QRTR socket and traversal of the QRTR socket directory.
 allow qosmgrd_t self:qipcrtr_socket create_socket_perms;
