@@ -64,3 +64,5 @@ agm_server_sw_binders_access(audio_listener_avb_t)
 unconfined_allow_binder_access(audio_listener_avb_t)
 
 allow_common_log(audio_listener_avb_t)
+telux_allow_audio_voice(audio_listener_avb_t)
+telux_allow_audio_play(audio_listener_avb_t)
