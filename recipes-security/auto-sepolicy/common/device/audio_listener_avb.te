@@ -25,6 +25,8 @@ gen_require(`
         type binderfs_t;
         type ptmx_t;
         type telsdk_etc_t;
+        type gptp_socket_t;
+        type qgptp_t;
 ')
 
 logging_send_syslog_msg(audio_listener_avb_t)
@@ -38,6 +40,9 @@ auto_audio_hal_access(audio_listener_avb_t)
 logging_send_syslog_msg(audio_listener_avb_t);
 
 gptp_rw_qgptp_device(audio_listener_avb_t)
+allow audio_listener_avb_t gptp_socket_t:dir { search };
+allow audio_listener_avb_t gptp_socket_t:sock_file { write open getattr };
+allow audio_listener_avb_t qgptp_t:unix_stream_socket { connectto };
 allow audio_listener_avb_t self:packet_socket { create map bind setopt getopt read write ioctl };
 allow audio_listener_avb_t self:capability { sys_nice net_raw net_admin setgid setuid };
 allow audio_listener_avb_t self:process { setsched signal setcap };
