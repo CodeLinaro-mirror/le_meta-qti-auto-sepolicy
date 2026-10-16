@@ -37,6 +37,8 @@ userdebug_or_eng(`
 
 gen_require(`
   type modem_monitor_t;
+  type dnsmasq_t;
+  type ifconfig_t;
   type socket_device_t;
   type default_t;
   type ipa_vlan_cfg_t;
@@ -57,6 +59,8 @@ gen_require(`
 ')
 
 allow qcmap_cm_t modem_monitor_t:unix_stream_socket connectto;
+allow qcmap_cm_t dnsmasq_t:process { signull };
+allow ifconfig_t qcmap_cm_t:file { read };
 allow qcmap_cm_t socket_device_t:sock_file write;
 allow qcmap_cm_t ipa_vlan_cfg_t:file { open read write getattr lock append };
 allow qcmap_cm_t system_data_t:file { create open read write unlink };
