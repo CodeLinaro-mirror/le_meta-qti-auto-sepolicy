@@ -72,3 +72,5 @@ dlt_allow_user_logging(ipacm_diag_t);
 
 ##CommonLog (CLOG) logging
 allow_common_log(ipacm_t);
+allow_common_log(ipa_lnx_agent_t);
+allow_common_log(ipacm_diag_t);
