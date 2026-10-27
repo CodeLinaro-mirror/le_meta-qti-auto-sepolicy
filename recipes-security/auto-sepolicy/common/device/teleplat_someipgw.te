@@ -24,6 +24,7 @@ ifdef(`qti-nad-telaf',`
     ')
     allow teleplat_someipgw_t telaf_someiptmp_t:dir { search read write add_name };
     allow teleplat_someipgw_t telaf_someiptmp_t:sock_file { create write setattr };
+    allow teleplat_someipgw_t telaf_someiptmp_t:file { create write open lock getattr };
 ')
 
 type teleplat_someipgw_exec_t;
