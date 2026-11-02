@@ -1,34 +1,5 @@
-#  Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
-#
-#  Redistribution and use in source and binary forms, with or without
-#  modification, are permitted (subject to the limitations in the
-#  disclaimer below) provided that the following conditions are met:
-#
-#      * Redistributions of source code must retain the above copyright
-#        notice, this list of conditions and the following disclaimer.
-#
-#      * Redistributions in binary form must reproduce the above
-#        copyright notice, this list of conditions and the following
-#        disclaimer in the documentation and/or other materials provided
-#        with the distribution.
-#
-#      * Neither the name of Qualcomm Innovation Center, Inc. nor the names of its
-#        contributors may be used to endorse or promote products derived
-#        from this software without specific prior written permission.
-#
-#  NO EXPRESS OR IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE
-#  GRANTED BY THIS LICENSE. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT
-#  HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
-#  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
-#  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
-#  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
-#  ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-#  DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
-#  GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-#  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
-#  IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
-#  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
-#  IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+#  Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+#  SPDX-License-Identifier: BSD-3-Clause-Clear
 
 policy_module(bt_synergy, 1.0)
 type bt_synergy_t;
@@ -58,6 +29,7 @@ gen_require(`
       type proc_t;
       type shell_exec_t;
       type tty_device_t;
+      type ptmx_t;
       type unreserved_port_t;
       type node_t;
       type sysctl_t;
@@ -122,9 +94,12 @@ allow unconfined_t bt_synergy_tmp_t:file { getattr read open write unlink };
 # Allow BT apps to access dlt related
 allow bt_synergy_t dlt_tmp_t:sock_file write ;
 allow bt_synergy_t dlt_t:unix_stream_socket connectto;
+allow_common_log(bt_synergy_t)
 
 # Allow sh to launch the BT apps by executing the shell script
-allow bt_synergy_t shell_exec_t:file { execute execute_no_trans open read };
+allow bt_synergy_t shell_exec_t:file { execute execute_no_trans open read map getattr };
+
+files_read_etc_files(bt_synergy_t)
 
 userdebug_or_eng(`
 allow unconfined_t bt_synergy_exec_t:file { execute read getattr };
@@ -136,6 +111,9 @@ logging_send_syslog_msg(bt_synergy_t)
 
 # Allow BT apps access to UART device (/dev/ttyHSX) for BT HCI transport
 allow bt_synergy_t tty_device_t:chr_file manage_chr_file_perms;
+
+# Allow BT apps access to pseudo-terminal master for terminal operations
+allow bt_synergy_t ptmx_t:chr_file { read write open getattr };
 
 # Allow BT app uses the "system(clear)" for clearing current console display
 allow bt_synergy_t proc_t:file { open read getattr };
