@@ -92,6 +92,7 @@ gen_require(`
    type phone_home_t;
    type system_dbusd_t;
    type dlt_etc_t;
+   type commonlog_etc_t;
    class dbus {send_msg};
 ')
 
@@ -292,3 +293,5 @@ allow lxc_script_app_t system_dbusd_t:dbus { send_msg };
 
 allow lxc_script_app_t dlt_etc_t:file mounton;
 allow lxc_script_app_t dlt_etc_t:file { open read getattr };
+allow lxc_script_app_t commonlog_etc_t:file mounton;
+allow lxc_script_app_t commonlog_etc_t:file { open read getattr };
