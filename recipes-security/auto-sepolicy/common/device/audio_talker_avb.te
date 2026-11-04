@@ -62,3 +62,5 @@ allow audio_talker_avb_t telsdk_etc_t:file { read open getattr };
 # Gives permissions for swbinders
 agm_server_sw_binders_access(audio_talker_avb_t)
 unconfined_allow_binder_access(audio_talker_avb_t)
+
+allow_common_log(audio_talker_avb_t)

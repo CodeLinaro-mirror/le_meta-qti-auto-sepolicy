@@ -1,5 +1,5 @@
-# Copyright (c) 2023-2025 Qualcomm Innovation Center, Inc. All rights reserved.
-# SPDX-License-Identifier: BSD-3-Clause-Clear.
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
 
 policy_module(vnw_hyp_client_app, 1.0)
 
@@ -22,3 +22,5 @@ logging_send_syslog_msg(vnw_hyp_client_app_t);
 
 allow vnw_hyp_client_app_t syslogd_runtime_t:dir search;
 allow vnw_hyp_client_app_t init_runtime_t:dir search;
+
+allow_common_log(vnw_hyp_client_app_t)

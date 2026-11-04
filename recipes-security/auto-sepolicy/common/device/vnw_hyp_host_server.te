@@ -1,5 +1,5 @@
-# Copyright (c) 2023-2025 Qualcomm Innovation Center, Inc. All rights reserved.
-# SPDX-License-Identifier: BSD-3-Clause-Clear.
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
 
 policy_module(vnw_hyp_host_server, 1.0)
 
@@ -117,3 +117,5 @@ ifdef(`qti-nad-telaf',`
 # Gives permissions for swbinders
 agm_server_sw_binders_access(vnw_hyp_host_server_t)
 unconfined_allow_binder_access(vnw_hyp_host_server_t)
+
+allow_common_log(vnw_hyp_host_server_t)
