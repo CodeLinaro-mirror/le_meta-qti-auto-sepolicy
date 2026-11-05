@@ -47,6 +47,8 @@ gen_require(`
     type mtd_device_t;
     type datamtd_device_t;
     type mmcblock_device_t;
+    type dm_device_t;
+    type fixed_disk_device_t;
 ')
 
 init_vendor_domain(mrc_daemon_t, mrc_daemon_exec_t)
@@ -98,3 +100,5 @@ allow syslogd_t self:sem { create read unix_write write };
 allow syslogd_t self:shm { create read unix_read unix_write write };
 dlt_allow_user_logging(mrc_daemon_t);
 allow_common_log(mrc_daemon_t);
+allow mrc_daemon_t dm_device_t:blk_file { open read };
+dontaudit mrc_daemon_t fixed_disk_device_t:blk_file { open read };
