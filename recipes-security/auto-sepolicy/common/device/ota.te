@@ -18,6 +18,7 @@ gen_require(`
     type initrc_t;
     type usb_dev_t;
     type syslogd_t;
+    type modules_object_t;
 ')
 
 mls_file_upgrade(recovery_t);
@@ -39,3 +40,8 @@ allow recovery_t overlay_t:file { setattr unlink };
 allow recovery_t sensor_util_t:dir { relabelto setattr };
 allow recovery_t sensor_util_t:file { relabelto setattr };
 allow_common_log(recovery_t);
+#allow load kenel module gluebi and modprobe
+kernel_load_module(recovery_t);
+allow recovery_t modules_object_t:system module_load;
+allow recovery_t kernel_t:system module_request;
+allow recovery_t self:capability { dac_read_search dac_override };
