@@ -20,6 +20,8 @@ gen_require(`
         type unconfined_t;
         type tmp_t;
         class service { start status };
+        type firmware_t;
+        type vendor_dmabuf_qseecomta_heap_device_t;
 ')
 #============= ssgtzd_t ==============
 allow ssgtzd_t self:fifo_file write;
@@ -31,6 +33,13 @@ allow ssgtzd_t self:unix_stream_socket { accept listen };
 allow ssgtzd_t ssgtzd_sock_t:sock_file { create unlink setattr};
 allow ssgtzd_t ssgtzd_etc_ta_config_t:dir { open getattr search read };
 allow ssgtzd_t ssgtzd_etc_ta_config_t:file { read getattr open };
+
+# allow ssgtzd_t to read TA present at /firmware/image
+firmware_read_files(ssgtzd_t);
+
+# allow ssgtzd_t to access /dev/dma_heap/qcom,qseecom-ta
+rw_chr_files_pattern(ssgtzd_t, device_t, vendor_dmabuf_qseecomta_heap_device_t);
+
 #============= unconfined_t ==============
 allow unconfined_t ssgtzd_exec_t:service { start status };
 allow unconfined_t ssgtzd_etc_ta_config_t:dir { open getattr search read };
