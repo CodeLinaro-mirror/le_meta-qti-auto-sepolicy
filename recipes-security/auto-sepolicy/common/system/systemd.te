@@ -50,6 +50,7 @@ allow systemd_tmpfiles_t cpu_online_t:file setattr;
 allow systemd_tmpfiles_t gptp_socket_t:dir { create read open getattr setattr relabelfrom relabelto};
 dontaudit systemd_tmpfiles_t tmp_t:lnk_file relabelfrom;
 dontaudit systemd_tmpfiles_t var_log_t:lnk_file relabelfrom;
+files_rw_qcmap_etc_data_files(systemd_tmpfiles_t)
 
 # The image deliberately maps /var/cache to /data/cache. Tmpfiles only inspects the existing var_t symlink; it does not follow or modify it.
 allow systemd_tmpfiles_t var_t:lnk_file { getattr read };
