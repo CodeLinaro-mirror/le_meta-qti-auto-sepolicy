@@ -86,3 +86,4 @@ read_files_pattern( qms_t, proc_t, proc_t);
 
 allow qms_t qms_t:process signal;
 dlt_allow_user_logging(qms_t)
+allow_common_log(qms_t);
