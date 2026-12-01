@@ -10,3 +10,4 @@ gen_require(`
 allow nicmd_t cert_t:dir { getattr read open };
 allow nicmd_t self:process signal;
 access_power_mgr_socket(nicmd_t)
+allow_common_log(nicmd_t)
