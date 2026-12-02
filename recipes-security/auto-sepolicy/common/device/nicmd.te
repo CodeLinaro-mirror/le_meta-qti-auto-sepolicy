@@ -9,3 +9,4 @@ gen_require(`
 #============= nicmd_t ==============
 allow nicmd_t cert_t:dir { getattr read open };
 allow nicmd_t self:process signal;
+access_power_mgr_socket(nicmd_t)
