@@ -7,3 +7,4 @@ ifdef(`init_systemd', `
     ')
     dontaudit atfwd_t power_unit_t:service status;
 ')
+allow_common_log(atfwd_t)
