@@ -21,6 +21,8 @@ gen_require(`
     type modules_object_t;
 ')
 
+type res_t;
+
 mls_file_upgrade(recovery_t);
 domtrans_pattern(unconfined_t, recovery_exec_t, recovery_t)
 role unconfined_r types recovery_t;
@@ -45,3 +47,5 @@ kernel_load_module(recovery_t);
 allow recovery_t modules_object_t:system module_load;
 allow recovery_t kernel_t:system module_request;
 allow recovery_t self:capability { dac_read_search dac_override };
+allow recovery_t res_t:dir search;
+allow recovery_t res_t:file { getattr open read };
