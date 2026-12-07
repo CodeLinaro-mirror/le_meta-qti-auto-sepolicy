@@ -17,9 +17,12 @@ files_tmp_filetrans(ssgtzd_t, ssgtzd_sock_t, sock_file, "ssgtzd_opener")
 init_vendor_domain(ssgtzd_t, ssgtzd_exec_t)
 
 gen_require(`
+        type systemd_tmpfiles_t;
         type unconfined_t;
         type tmp_t;
         class service { start status };
+        type firmware_t;
+        type vendor_dmabuf_qseecomta_heap_device_t;
 ')
 #============= ssgtzd_t ==============
 allow ssgtzd_t self:fifo_file write;
@@ -29,8 +32,16 @@ logging_send_syslog_msg(ssgtzd_t);
 #!!!! This avc can be allowed using the boolean 'nscd_use_shm'
 allow ssgtzd_t self:unix_stream_socket { accept listen };
 allow ssgtzd_t ssgtzd_sock_t:sock_file { create unlink setattr};
+allow systemd_tmpfiles_t ssgtzd_sock_t:sock_file getattr;
 allow ssgtzd_t ssgtzd_etc_ta_config_t:dir { open getattr search read };
 allow ssgtzd_t ssgtzd_etc_ta_config_t:file { read getattr open };
+
+# allow ssgtzd_t to read TA present at /firmware/image
+firmware_read_files(ssgtzd_t);
+
+# allow ssgtzd_t to access /dev/dma_heap/qcom,qseecom-ta
+rw_chr_files_pattern(ssgtzd_t, device_t, vendor_dmabuf_qseecomta_heap_device_t);
+
 #============= unconfined_t ==============
 allow unconfined_t ssgtzd_exec_t:service { start status };
 allow unconfined_t ssgtzd_etc_ta_config_t:dir { open getattr search read };

@@ -63,3 +63,6 @@ miscfiles_read_generic_certs(stmfd_t)
 
 # PMD integration
 access_power_mgr_socket(stmfd_t)
+
+# Clog permission
+allow_common_log(stmfd_t)

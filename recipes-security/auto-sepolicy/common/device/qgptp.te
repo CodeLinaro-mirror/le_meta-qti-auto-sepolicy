@@ -65,6 +65,8 @@ logging_send_syslog_msg(qgptp_t)
 mls_file_read_all_levels(qgptp_t)
 mls_file_write_all_levels(qgptp_t)
 
+allow_common_log(qgptp_t)
+
 allow qgptp_t ptmx_t:chr_file rw_chr_file_perms;
 
 userdebug_or_eng(`

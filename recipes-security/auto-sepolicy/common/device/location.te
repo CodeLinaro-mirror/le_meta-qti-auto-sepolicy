@@ -87,6 +87,7 @@ connect_to_unix_loc_hald_sock(xtwifi_client_t)
 allow loc_hald_t ssgtzd_t:unix_stream_socket connectto;
 allow loc_hald_t ssgtzd_sock_t:sock_file write;
 allow loc_hald_t tmp_t:dir search;
+allow_common_log(loc_hald_t);
 
 #### xtwifi_client_t ####
 allow xtwifi_client_t xtwifi_agent_t:unix_dgram_socket sendto;
@@ -107,6 +108,7 @@ allow engine_service_t loc_t:unix_dgram_socket { read write sendto };
 allow engine_service_t self:process signal;
 dontaudit engine_service_t leprop_sock_t:sock_file write;
 leprop_read_props(engine_service_t)
+allow_common_log(engine_service_t);
 
 #### slim_daemon ####
 allow slim_daemon_t self:udp_socket create_socket_perms;
@@ -127,6 +129,7 @@ allow slim_daemon_t lowi_server_t:unix_dgram_socket sendto;
 allow slim_daemon_t device_t:dir search;
 leprop_rw_props(slim_daemon_t);
 dontaudit slim_daemon_t system_data_t:dir { watch watch_reads };
+allow_common_log(slim_daemon_t);
 
 #### edgnss_daemon ####
 allow edgnss_daemon_t ssgtzd_t:unix_stream_socket connectto;
@@ -135,6 +138,7 @@ allow edgnss_daemon_t qwes_mink_socket_t:dir search;
 allow edgnss_daemon_t qwes_mink_socket_t:sock_file write;
 allow edgnss_daemon_t qwesd_t:unix_stream_socket connectto;
 allow edgnss_daemon_t unreserved_port_t:tcp_socket name_connect;
+allow_common_log(edgnss_daemon_t);
 
 # IPC router
 allow slim_daemon_t self:qipcrtr_socket create_socket_perms;
@@ -153,6 +157,7 @@ corenet_udp_bind_generic_node(loc_t)
 corenet_tcp_connect_http_port(loc_t)
 corenet_tcp_bind_generic_node(xtra_daemon_t)
 corenet_udp_bind_generic_node(xtra_daemon_t)
+allow_common_log(xtra_daemon_t);
 
 read_files_pattern(loc_t, default_t, default_t);
 read_files_pattern(loc_t, systemd_resolved_var_run_t, systemd_resolved_var_run_t)
@@ -160,6 +165,11 @@ read_files_pattern(loc_t, cert_t, cert_t)
 
 # read build.prop
 leprop_read_props(loc_t)
+
+## Capability read and modification related
+## setpcap is required to drop capabilities after initialization
+allow loc_t self:process getcap;
+allow loc_t self:capability setpcap;
 
 allow loc_t cert_t:lnk_file read_lnk_file_perms;
 telux_allow_data(loc_t)
@@ -185,6 +195,10 @@ allow loc_t unreserved_port_t:tcp_socket name_bind;
 allow loc_t unreserved_port_t:udp_socket name_bind;
 allow loc_t sensor_hal_daemon_tmp_t:sock_file { setattr write};
 mount_copybind_file(loc_etc_t)
+allow_common_log(loc_t);
+allow loc_t slim_daemon_t:process signal;
+allow loc_t engine_service_t:process signal;
+
 #Use tafSomeipGWSvc as routing manager
 
 ifdef(`qti-nad-telaf',`

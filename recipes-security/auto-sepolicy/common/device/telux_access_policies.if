@@ -719,9 +719,9 @@ interface(`telux_allow_tel_sim_profile_ops',`
 #    1) Domain context.
 interface(`telux_allow_tel_sim_profile_user_consent',`
     gen_require(`
-        type telux_access_tel_sim_profile_user_consent_t;
+        type telux_access_tel_sim_profile_user_cnsnt_t;
     ')
-    allow $1 telux_access_tel_sim_profile_user_consent_t:file { getattr };
+    allow $1 telux_access_tel_sim_profile_user_cnsnt_t:file { getattr };
 ')
 
 # Interface to get access for Remote SIM provisioning related APIs.

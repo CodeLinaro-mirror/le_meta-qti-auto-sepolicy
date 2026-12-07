@@ -54,7 +54,11 @@ gen_require(`
   type qms_sock_t;
   type qms_t;
   type init_t;
+  type iptables_conf_t;
 ')
+
+# QCMAP validates the same ruleset before launching nft.
+allow qcmap_cm_t iptables_conf_t:file getattr;
 
 allow kernel_t qcmap_etc_data_t:system firmware_load;
 allow qcmap_cm_t modem_monitor_t:unix_stream_socket connectto;
@@ -94,3 +98,6 @@ allow qcmap_cm_t qcmap_var_run_t: dir { watch };
 rw_chr_files_pattern(qcmap_cm_t, device_t, event_device_t)
 mls_file_read_all_levels(qcmap_cm_t)
 mls_file_write_all_levels(qcmap_cm_t)
+allow_common_log(qcmap_cm_t);
+allow_common_log(wpa_cli_t);
+allow_common_log(hostapd_cli_qcmap_t);

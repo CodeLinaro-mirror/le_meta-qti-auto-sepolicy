@@ -123,3 +123,5 @@ qrtr_wakeup_info_rw(power_manager_daemon_t)
 dontaudit power_manager_daemon_t proc_t:filesystem getattr;
 # Allow querying init system status for power state coordination
 allow power_manager_daemon_t init_t:system status;
+dlt_allow_user_logging(power_manager_daemon_t);
+allow_common_log(power_manager_daemon_t)

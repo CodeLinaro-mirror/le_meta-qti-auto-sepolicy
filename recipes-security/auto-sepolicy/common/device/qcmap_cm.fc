@@ -1,5 +1,8 @@
-# Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 
 #dhcpcd
 /var/run/dhcpcd.sock                  system_u:object_r:dhcpc_var_run_t:s0
+
+#QCMAP nftables base ruleset.
+/etc/data/qcmap_nft_base\.nft         --  gen_context(system_u:object_r:iptables_conf_t,s0)

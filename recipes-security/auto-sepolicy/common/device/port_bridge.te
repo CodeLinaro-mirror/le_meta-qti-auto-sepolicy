@@ -12,3 +12,4 @@ allow port_bridge_t usbfs_t:dir search;
 allow port_bridge_t usbfs_t:file { read write open };
 allow port_bridge_t configfs_t:dir search;
 allow port_bridge_t configfs_t:file { open read write };
+allow_common_log(port_bridge_t)
