@@ -196,6 +196,8 @@ allow loc_t unreserved_port_t:tcp_socket name_bind;
 allow loc_t unreserved_port_t:udp_socket name_bind;
 allow loc_t sensor_hal_daemon_tmp_t:sock_file { setattr write};
 allow_common_log(loc_t);
+allow loc_t slim_daemon_t:process signal;
+allow loc_t engine_service_t:process signal;
 mount_copybind_file(loc_etc_t)
 #Use tafSomeipGWSvc as routing manager
 

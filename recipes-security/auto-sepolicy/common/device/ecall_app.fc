@@ -59,3 +59,4 @@
 
 /usr/bin/ecall_app    --    gen_context(system_u:object_r:ecall_app_exec_t,s0)
 /etc/eCall.conf       --    gen_context(system_u:object_r:ecall_conf_t,s0)
+/etc/msdsettings.txt  --    gen_context(system_u:object_r:ecall_msd_settings_txt_t,s0)
